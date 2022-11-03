@@ -21,7 +21,7 @@ contents are never required to be entirely resident in memory all at once.
 
 [dependencies]
 async-std = "1.6.0"
-filetime = "0.2.8"
+filetime = { version = "0.2.8", optional = true }
 pin-project = "1.0.8"
 
 [dev-dependencies]
@@ -37,4 +37,5 @@ xattr = { version = "0.2", optional = true }
 redox_syscall = "0.2"
 
 [features]
-default = [ "xattr" ]
+default = [ "xattr", "fs" ]
+fs = ["filetime"]

@@ -1,10 +1,9 @@
 extern crate async_tar;
 extern crate tempfile;
 
-use async_std::{
-    fs::{create_dir, File},
-    prelude::*,
-};
+#[cfg(not(windows))]
+use async_std::fs::create_dir;
+use async_std::{fs::File, prelude::*};
 
 use tempfile::Builder;
 

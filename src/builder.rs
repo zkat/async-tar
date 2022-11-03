@@ -1,15 +1,18 @@
 use std::borrow::Cow;
 
+#[cfg(feature = "fs")]
+use async_std::fs;
 use async_std::{
-    fs,
     io::{self, Read, Write},
     path::Path,
     prelude::*,
 };
 
+#[cfg(feature = "fs")]
+use crate::other;
 use crate::{
     header::{bytes2path, path2bytes, HeaderMode},
-    other, EntryType, Header,
+    EntryType, Header,
 };
 
 /// A structure for building archives
@@ -211,6 +214,7 @@ impl<W: Write + Unpin + Send + Sync> Builder<W> {
     /// #
     /// # Ok(()) }) }
     /// ```
+    #[cfg(feature = "fs")]
     pub async fn append_path<P: AsRef<Path>>(&mut self, path: P) -> io::Result<()> {
         let mode = self.mode;
         let follow = self.follow;
@@ -247,6 +251,7 @@ impl<W: Write + Unpin + Send + Sync> Builder<W> {
     /// #
     /// # Ok(()) }) }
     /// ```
+    #[cfg(feature = "fs")]
     pub async fn append_path_with_name<P: AsRef<Path>, N: AsRef<Path>>(
         &mut self,
         path: P,
@@ -295,6 +300,7 @@ impl<W: Write + Unpin + Send + Sync> Builder<W> {
     /// #
     /// # Ok(()) }) }
     /// ```
+    #[cfg(feature = "fs")]
     pub async fn append_file<P: AsRef<Path>>(
         &mut self,
         path: P,
@@ -334,6 +340,7 @@ impl<W: Write + Unpin + Send + Sync> Builder<W> {
     /// #
     /// # Ok(()) }) }
     /// ```
+    #[cfg(feature = "fs")]
     pub async fn append_dir<P, Q>(&mut self, path: P, src_path: Q) -> io::Result<()>
     where
         P: AsRef<Path>,
@@ -370,6 +377,7 @@ impl<W: Write + Unpin + Send + Sync> Builder<W> {
     /// #
     /// # Ok(()) }) }
     /// ```
+    #[cfg(feature = "fs")]
     pub async fn append_dir_all<P, Q>(&mut self, path: P, src_path: Q) -> io::Result<()>
     where
         P: AsRef<Path>,
@@ -423,6 +431,7 @@ async fn append(
     Ok(())
 }
 
+#[cfg(feature = "fs")]
 async fn append_path_with_name(
     dst: &mut (dyn Write + Unpin + Sync + Send),
     path: &Path,
@@ -477,6 +486,7 @@ async fn append_path_with_name(
     }
 }
 
+#[cfg(feature = "fs")]
 async fn append_file(
     dst: &mut (dyn Write + Unpin + Send + Sync),
     path: &Path,
@@ -488,6 +498,7 @@ async fn append_file(
     Ok(())
 }
 
+#[cfg(feature = "fs")]
 async fn append_dir(
     dst: &mut (dyn Write + Unpin + Send + Sync),
     path: &Path,
@@ -543,6 +554,7 @@ async fn prepare_header_path(
     Ok(())
 }
 
+#[cfg(feature = "fs")]
 async fn prepare_header_link(
     dst: &mut (dyn Write + Unpin + Send + Sync),
     header: &mut Header,
@@ -561,6 +573,7 @@ async fn prepare_header_link(
     Ok(())
 }
 
+#[cfg(feature = "fs")]
 async fn append_fs(
     dst: &mut (dyn Write + Unpin + Send + Sync),
     path: &Path,
@@ -582,6 +595,7 @@ async fn append_fs(
     Ok(())
 }
 
+#[cfg(feature = "fs")]
 async fn append_dir_all(
     dst: &mut (dyn Write + Unpin + Send + Sync),
     path: &Path,
@@ -615,6 +629,7 @@ async fn append_dir_all(
     Ok(())
 }
 
+#[cfg(feature = "fs")]
 impl<W: Write + Unpin + Send + Sync> Drop for Builder<W> {
     fn drop(&mut self) {
         async_std::task::block_on(async move {

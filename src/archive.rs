@@ -4,11 +4,11 @@ use std::{
     sync::{Arc, Mutex},
 };
 
+#[cfg(feature = "fs")]
+use async_std::{fs, path::Path, prelude::*};
 use async_std::{
-    fs, io,
+    io,
     io::prelude::*,
-    path::Path,
-    prelude::*,
     stream::Stream,
     task::{Context, Poll},
 };
@@ -16,9 +16,11 @@ use pin_project::pin_project;
 
 use crate::{
     entry::{EntryFields, EntryIo},
-    error::TarError,
     other, Entry, GnuExtSparseHeader, GnuSparseHeader, Header,
 };
+
+#[cfg(feature = "fs")]
+use crate::error::TarError;
 
 /// A top-level representation of an archive file.
 ///
@@ -222,6 +224,7 @@ impl<R: Read + Unpin> Archive<R> {
     /// #
     /// # Ok(()) }) }
     /// ```
+    #[cfg(feature = "fs")]
     pub async fn unpack<P: AsRef<Path>>(self, dst: P) -> io::Result<()> {
         let mut entries = self.entries()?;
         let mut pinned = Pin::new(&mut entries);
