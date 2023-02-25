@@ -597,12 +597,12 @@ impl<R: Read + Unpin> EntryFields<R> {
                 Err(io::Error::new(io::ErrorKind::Other, "Not implemented"))
             }
 
-            #[cfg(windows)]
+            #[cfg(target_family = "windows")]
             async fn symlink(src: &Path, dst: &Path) -> io::Result<()> {
                 async_std::os::windows::fs::symlink_file(src, dst).await
             }
 
-            #[cfg(any(unix, target_os = "redox"))]
+            #[cfg(any(target_family = "unix", target_os = "redox"))]
             async fn symlink(src: &Path, dst: &Path) -> io::Result<()> {
                 async_std::os::unix::fs::symlink(src, dst).await
             }
