@@ -9,17 +9,17 @@
 
 <div align="center">
   <!-- Crates version -->
-  <a href="https://crates.io/crates/async-tar">
-    <img src="https://img.shields.io/crates/v/async-tar.svg?style=flat-square"
+  <a href="https://crates.io/crates/async-tar-wasm">
+    <img src="https://img.shields.io/crates/v/async-tar-wasm.svg?style=flat-square"
     alt="Crates.io version" />
   </a>
   <!-- Downloads -->
-  <a href="https://crates.io/crates/async-tar">
-    <img src="https://img.shields.io/crates/d/async-tar.svg?style=flat-square"
+  <a href="https://crates.io/crates/async-tar-wasm">
+    <img src="https://img.shields.io/crates/d/async-tar-wasm.svg?style=flat-square"
       alt="Download" />
   </a>
   <!-- docs.rs docs -->
-  <a href="https://docs.rs/async-tar">
+  <a href="https://docs.rs/async-tar-wasm">
     <img src="https://img.shields.io/badge/docs-latest-blue.svg?style=flat-square"
       alt="docs.rs docs" />
   </a>
@@ -27,11 +27,11 @@
 
 <div align="center">
   <h3>
-    <a href="https://docs.rs/async-tar">
+    <a href="https://docs.rs/async-tar-wasm">
       API Docs
     </a>
     <span> | </span>
-    <a href="https://github.com/dignifiedquire/async-tar/releases">
+    <a href="https://github.com/zkat/async-tar-wasm/releases">
       Releases
     </a>
   </h3>

@@ -1,10 +1,8 @@
 [package]
-name = "async-tar"
-version = "0.4.2"
+name = "async-tar-wasm"
+version = "0.4.2-wasm.1"
 authors = ["dignifiedquire <me@dignifiequire.com>", "Alex Crichton <alex@alexcrichton.com>"]
-homepage = "https://github.com/dignifiedquire/async-tar"
-repository = "https://github.com/dignifiedquire/async-tar"
-documentation = "https://docs.rs/async-tar"
+repository = "https://github.com/zkat/async-tar"
 license = "MIT/Apache-2.0"
 keywords = ["tar", "tarfile", "encoding"]
 readme = "README.md"
@@ -17,6 +15,9 @@ A Rust implementation of an async TAR file reader and writer. This library does 
 currently handle compression, but it is abstract over all I/O readers and
 writers. Additionally, great lengths are taken to ensure that the entire
 contents are never required to be entirely resident in memory all at once.
+
+This fork includes the ability to disable filesystem operations, so the crate
+can be used in wasm32-unknown-unknown environments.
 """
 
 [dependencies]
