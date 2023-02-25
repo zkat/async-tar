@@ -21,7 +21,7 @@ can be used in wasm32-unknown-unknown environments.
 """
 
 [dependencies]
-async-std = "1.6.0"
+async-std = { version = "1.6.0", features = ["unstable"] }
 filetime = { version = "0.2.8", optional = true }
 pin-project = "1.0.8"
 
